@@ -175,7 +175,7 @@
     <div id="editServiceModal" class="modal"
         style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);">
         <div class="modal-content"
-            style="background-color: var(--surface-card); margin: 5% auto; padding: 20px; border: none; border-radius: 8px; width: 60%; max-width: 600px;">
+            style="background-color: #1e1e1e; margin: 5% auto; padding: 20px; border: 1px solid var(--border-subtle); border-radius: 8px; width: 60%; max-width: 600px;">
             <h3 style="color: var(--accent-gold);">Edit Layanan</h3>
             <form id="editServiceForm">
                 <input type="hidden" id="editServiceId" name="id">
@@ -207,7 +207,7 @@
     <div id="editProductModal" class="modal"
         style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);">
         <div class="modal-content"
-            style="background-color: var(--surface-card); margin: 5% auto; padding: 20px; border: none; border-radius: 8px; width: 60%; max-width: 600px;">
+            style="background-color: #1e1e1e; margin: 5% auto; padding: 20px; border: 1px solid var(--border-subtle); border-radius: 8px; width: 60%; max-width: 600px;">
             <h3 style="color: var(--accent-gold);">Edit Produk</h3>
             <form id="editProductForm">
                 <input type="hidden" id="editProductId" name="id">
@@ -530,26 +530,22 @@
                     barbers.forEach(barber => {
                         const barberImage = barber.image_path ||
                             '/assets/img/barber1.jpg'; // Use default if no image
+                        const toggleStatusText = barber.status === 'active' ? 'Nonaktifkan' : 'Aktifkan';
+                        const toggleStatusClass = barber.status === 'active' ? 'btn-warning' : 'btn-success';
+
                         barberHTML += `
-                <div class="barber-item" data-id="${barber.id}" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid var(--border-subtle);">
-                    <div class="barber-info" style="display: flex; align-items: center; gap: 10px;">
+                <div class="barber-item" data-id="${barber.id}">
+                    <div class="barber-info">
                         <img src="${barberImage}" alt="${barber.name}" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;" onerror="this.onerror=null; this.src='/assets/img/barber1.jpg';">
                         <div>
                             <h4>${barber.name}</h4>
                             <p>${barber.specialty || ''}</p>
-                            <div style="display: flex; gap: 10px; margin-top: 5px;">
-                                <span>Rating: ${barber.rating || 'N/A'}</span>
-                                <span>Status: <span class="status-badge ${barber.status}">${barber.status}</span></span>
-                            </div>
+                            <span>Status: <span class="status-badge ${barber.status}">${barber.status}</span></span>
                         </div>
                     </div>
-                    <div class="barber-actions" style="display: flex; gap: 5px;">
+                    <div class="barber-actions">
                         <button class="btn-small btn-edit" onclick="editBarber(${barber.id})">Edit</button>
-                        <button class="btn-small" style="background-color: ${barber.status === 'active' ? 'var(--button-warning)' : 'var(--button-success)'};"
-                            onclick="toggleBarberStatus(${barber.id}, '${barber.status}')"
-                            title="${barber.status === 'active' ? 'Nonaktifkan' : 'Aktifkan'}">
-                            ${barber.status === 'active' ? 'Nonaktifkan' : 'Aktifkan'}
-                        </button>
+                        <button class="btn-small ${toggleStatusClass}" onclick="toggleBarberStatus(${barber.id}, '${barber.status}')">${toggleStatusText}</button>
                         <button class="btn-small btn-delete" onclick="deleteBarber(${barber.id})">Hapus</button>
                     </div>
                 </div>
@@ -676,7 +672,7 @@
         if (!document.getElementById('editBarberModal')) {
             const modalHTML = `
         <div id="editBarberModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4);">
-            <div class="modal-content" style="background-color: var(--surface-card); margin: 5% auto; padding: 20px; border: none; border-radius: 8px; width: 60%; max-width: 600px;">
+            <div class="modal-content" style="background-color: #1e1e1e; margin: 5% auto; padding: 20px; border: 1px solid var(--border-subtle); border-radius: 8px; width: 60%; max-width: 600px;">
                 <h3 style="color: var(--accent-gold);">Edit Barber</h3>
                 <form id="editBarberForm">
                     <input type="hidden" id="editBarberId" name="id">
@@ -780,7 +776,7 @@
         }
     </script>
     <style>
-        /* Responsive styles for the products page */
+        /* General Form & Layout Styling */
         .form-row {
             display: flex;
             flex-wrap: wrap;
@@ -789,107 +785,34 @@
 
         .form-group {
             flex: 1;
-            min-width: 250px;
-            /* Minimum width for desktop */
+            min-width: 200px;
+            /* Default min-width */
+            margin-bottom: 1rem;
         }
 
-        /* Mobile responsiveness */
-        @media (max-width: 768px) {
-            .form-row {
-                flex-direction: column;
-            }
-
-            .form-group {
-                min-width: 100%;
-            }
-
-            .content-card {
-                padding: 1rem;
-            }
-
-            .modal-content {
-                width: 90%;
-                margin: 10% auto;
-                padding: 15px;
-            }
-
-            .service-item,
-            .barber-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-
-            .service-actions,
-            .barber-actions {
-                width: 100%;
-                display: flex;
-                justify-content: center;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-                gap: 1rem;
-            }
-
-            h1.dashboard-header {
-                font-size: 1.5rem;
-            }
-
-            h4 {
-                font-size: 1.1rem;
-            }
+        .form-section {
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
-        @media (max-width: 480px) {
-            .product-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-content {
-                width: 95%;
-                margin: 15% auto;
-            }
-        }
-
-        /* Desktop improvements */
-        @media (min-width: 769px) {
-            .admin-product-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-                gap: 1.5rem;
-            }
-
-            .product-actions {
-                position: absolute;
-                bottom: 10px;
-                left: 50%;
-                transform: translateX(-50%);
-                display: flex;
-                gap: 5px;
-                opacity: 0;
-                transition: opacity 0.3s;
-            }
-
-            .product-card:hover .product-actions {
-                opacity: 1;
-            }
-        }
-
-        /* Product card improvements */
+        /* Card Styling (Product, Service, Barber) */
         .product-card {
             position: relative;
-            background: var(--bg-secondary);
+            background: #000000;
             border-radius: 8px;
             padding: 15px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
         }
 
         .product-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
         }
 
         .product-card-img {
@@ -900,27 +823,27 @@
             margin-bottom: 10px;
         }
 
-        /* Responsive product grid for mobile */
-        @media (max-width: 768px) {
-            .admin-product-grid {
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-                gap: 1rem;
-            }
+        .product-actions {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            opacity: 0;
         }
 
-        @media (max-width: 480px) {
-            .admin-product-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Improve the service and barber item layouts */
         .service-item,
         .barber-item {
-            background: var(--bg-secondary);
+            background: #000000;
             border-radius: 8px;
             padding: 1rem;
             margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
         }
 
         .service-info,
@@ -935,17 +858,45 @@
             align-self: flex-start;
         }
 
-        /* Responsive form inputs */
+        .barber-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .barber-info img {
+            border: 2px solid var(--accent-gold);
+        }
+
+        /* Grid Layout */
+        .admin-product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Input & Button Styling */
         input[type="text"],
         input[type="number"],
         input[type="file"],
         select,
         textarea {
             width: 100%;
-            padding: 0.5rem;
+            padding: 0.6rem;
             border: 1px solid var(--border-subtle);
             border-radius: 4px;
             font-size: 0.9rem;
+            background-color: #000000ff;
+            color: #ffffffff;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(218, 156, 50, 0.2);
         }
 
         .btn-primary,
@@ -957,62 +908,6 @@
             cursor: pointer;
             font-size: 0.9rem;
             text-align: center;
-        }
-
-        .btn-small {
-            padding: 0.3rem 0.6rem;
-            font-size: 0.8rem;
-        }
-
-        .btn-edit {
-            background-color: var(--button-warning);
-            color: white;
-        }
-
-        .btn-delete {
-            background-color: var(--button-danger);
-            color: white;
-        }
-
-        .status-badge.active {
-            background-color: var(--button-success);
-            color: white;
-            padding: 0.2rem 0.5rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-        }
-
-        .status-badge.inactive {
-            background-color: var(--button-danger);
-            color: white;
-            padding: 0.2rem 0.5rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-        }
-
-        /* Enhanced user-friendly styling */
-        .service-item,
-        .barber-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        input[type="file"] {
-            padding: 0.4rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.3rem;
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-
-        .btn-primary,
-        .btn-secondary,
-        .btn-small {
             transition: background-color 0.2s, transform 0.2s;
         }
 
@@ -1021,6 +916,11 @@
         .btn-small:hover {
             opacity: 0.9;
             transform: translateY(-1px);
+        }
+
+        .btn-small {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
         }
 
         .btn-primary {
@@ -1034,16 +934,67 @@
             color: white;
         }
 
-        /* Form section styling */
-        .form-section {
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        .btn-edit {
+            background-color: var(--button-warning);
+            color: white;
         }
 
-        /* Modal enhancements */
+        .btn-delete {
+            background-color: var(--button-danger);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--button-success);
+            color: white;
+        }
+
+        /* Status Badge */
+        .status-badge.active {
+            background-color: var(--button-success);
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-badge.inactive {
+            background-color: var(--button-warning);
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Typography & Spacing */
+        label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        h1.dashboard-header {
+            margin-bottom: 1rem;
+        }
+
+        .service-price {
+            font-weight: bold;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        /* Modal Styling & Animation */
         .modal-content {
             border-radius: 10px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s;
+        }
+
+        .modal {
+            animation: fadeIn 0.3s;
         }
 
         @keyframes fadeIn {
@@ -1058,7 +1009,7 @@
 
         @keyframes slideIn {
             from {
-                transform: translateY(-50px);
+                transform: translateY(-30px);
                 opacity: 0;
             }
 
@@ -1068,86 +1019,93 @@
             }
         }
 
-        .modal {
-            animation: fadeIn 0.3s;
+        /* ===== MEDIA QUERIES for Responsiveness ===== */
+
+        /* Tablet view */
+        @media (max-width: 992px) {
+            .admin-product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
         }
 
-        .modal-content {
-            animation: slideIn 0.3s;
+        /* Mobile view */
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 1rem;
+            }
+
+            h1.dashboard-header {
+                font-size: 1.5rem;
+            }
+
+            h4 {
+                font-size: 1.2rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-group {
+                min-width: 100%;
+            }
+
+            .service-item,
+            .barber-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .service-actions,
+            .barber-actions {
+                align-self: stretch;
+                justify-content: flex-end;
+            }
+
+            .admin-product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .product-actions {
+                /* Make actions always visible on touch devices */
+                opacity: 1;
+                position: static;
+                transform: none;
+                margin-top: 10px;
+                justify-content: center;
+            }
+
+            .modal-content {
+                width: 90%;
+                margin: 10% auto;
+                padding: 15px;
+            }
         }
 
-        /* Service and product list styling */
-        .service-price {
-            font-weight: bold;
-            color: var(--accent-gold);
-            font-size: 1.1rem;
-        }
+        /* Small Mobile view */
+        @media (max-width: 480px) {
+            .admin-product-grid {
+                grid-template-columns: 1fr;
+                /* Single column */
+            }
 
-        /* Better text styling */
-        h1.dashboard-header {
-            margin-bottom: 1rem;
-        }
+            .modal-content {
+                width: 95%;
+                margin: 15% auto;
+            }
 
-        /* Form group enhancements */
-        .form-group {
-            margin-bottom: 1rem;
-        }
+            .main-nav-item span {
+                display: block;
+                /* Show text again if needed */
+                font-size: 0.7rem;
+            }
 
-        /* Responsive image styling */
-        .barber-info img {
-            border: 2px solid var(--accent-gold);
-        }
-
-        /* Button group styling */
-        .btn-group {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        /* Add hover effects for better UX */
-        .product-card,
-        .service-item,
-        .barber-item {
-            transition: all 0.2s ease;
-        }
-
-        /* Input field enhancements */
-        input[type="text"],
-        input[type="number"],
-        input[type="file"],
-        select,
-        textarea {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            transition: border-color 0.2s;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 0 2px rgba(218, 156, 50, 0.2);
-        }
-
-        /* Status badge improvements */
-        .status-badge.active {
-            background-color: var(--button-success);
-            color: white;
-            padding: 0.25rem 0.6rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .status-badge.inactive {
-            background-color: var(--button-warning);
-            color: white;
-            padding: 0.25rem 0.6rem;
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 500;
+            .main-nav-item i {
+                font-size: 1rem;
+            }
         }
     </style>
 

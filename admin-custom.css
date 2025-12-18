@@ -1,0 +1,32 @@
+/* public/css/admin-custom.css */
+
+/* Menargetkan semua elemen form di dalam container dengan class .admin-form-container */
+.admin-form-container .form-control,
+.admin-form-container .form-select {
+    color: #495057;
+    /* Warna teks gelap agar mudah dibaca */
+    background-color: #fff;
+    /* Latar belakang putih untuk input */
+    border: 1px solid #ced4da;
+    /* Border standar */
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+/* Style saat input sedang aktif (di-klik) */
+.admin-form-container .form-control:focus,
+.admin-form-container .form-select:focus {
+    color: #495057;
+    background-color: #fff;
+    border-color: #80bdff;
+    /* Warna border biru saat aktif */
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, .25);
+    /* Efek glow biru */
+}
+
+/* Style untuk label form */
+.admin-form-container .form-label {
+    color: #212529;
+    /* Warna teks gelap untuk label */
+    font-weight: 500;
+}

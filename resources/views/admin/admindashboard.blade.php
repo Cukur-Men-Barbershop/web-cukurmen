@@ -22,7 +22,7 @@
 
     <header class="admin-header">
         <a href="#" class="admin-logo">
-            <img src="/assets/img/logoa.png" alt="Logo Cukur Men">
+            <img src="/assets/img/logo.png" alt="Logo Cukur Men">
             <div class="logo-text-container"><span class="cukur-text">CUKUR</span><span class="men-text">MEN</span></div>
         </a>
         <div class="admin-actions">
